@@ -318,11 +318,11 @@ export default function Header() {
       {/* Announcement bar */}
       <div
         className="
-          flex min-h-[36px] flex-wrap items-center justify-center
+          min-h-[36px] flex-wrap items-center justify-center
           gap-3 bg-[#080808] px-3 py-2
           text-[10px] font-medium tracking-wide text-white
           sm:gap-5 sm:px-5 sm:text-[11px]
-          lg:gap-9
+          lg:gap-9 hidden sm:flex
         "
       >
         <div className="flex items-center justify-center gap-2">
