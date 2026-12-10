@@ -175,7 +175,7 @@ export default function Banner() {
                   src={banner.image}
                   alt={
                     banner.title ||
-                    "Babydays collection"
+                    "Aura Fashions collection"
                   }
                   fetchPriority={index === 0 ? "high" : "auto"}
                   loading={index === 0 ? "eager" : "lazy"}

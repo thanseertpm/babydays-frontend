@@ -318,11 +318,11 @@ export default function Header() {
       {/* Announcement bar */}
       <div
         className="
-          min-h-[36px] flex-wrap items-center justify-center
+          flex min-h-[36px] flex-wrap items-center justify-center
           gap-3 bg-[#080808] px-3 py-2
           text-[10px] font-medium tracking-wide text-white
           sm:gap-5 sm:px-5 sm:text-[11px]
-          lg:gap-9 hidden sm:flex
+          lg:gap-9
         "
       >
         <div className="flex items-center justify-center gap-2">
@@ -388,11 +388,11 @@ export default function Header() {
             lg:col-auto lg:row-auto lg:w-[140px]
             lg:justify-self-start
           "
-          aria-label="Babydays"
+          aria-label="Aura Fashions"
         >
           <img
             src={shop?.logo || "/logo-sm.png"}
-            alt={shop?.name || "Babydays"}
+            alt={shop?.name || "Aura Fashions"}
             className="block max-h-[49px] w-full object-contain sm:max-h-[54px]"
           />
         </Link>

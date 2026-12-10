@@ -384,11 +384,11 @@ export default function AdminPage() {
       >
         {/* LOGO */}
 
-        <div className="flex shrink-0 items-center justify-center border-b border-white/10 px-6">
+        <div className="flex h-[76px] shrink-0 items-center justify-center border-b border-white/10 px-6">
           <img
             src="/logo-sm.png"
-            alt="Babydays logo"
-            className="w-3/4 invert-50"
+            alt="Aura logo"
+            className="h-11 object-contain invert"
           />
 
           <button

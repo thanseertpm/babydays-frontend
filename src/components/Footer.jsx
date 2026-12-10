@@ -108,12 +108,12 @@ export default function Footer() {
         >
           <Link
             to="/"
-            aria-label={`${shop?.name || "Babydays"} home`}
+            aria-label={`${shop?.name || "Aura Fashions"} home`}
             className="block w-[200px] max-w-full"
           >
             <img
               src={shop?.logo || "/logo-sm.png"}
-              alt={shop?.name || "Babydays"}
+              alt={shop?.name || "Aura Fashions"}
               className="block w-full object-contain"
             />
           </Link>
@@ -246,7 +246,7 @@ export default function Footer() {
             lg:w-auto
           "
         >
-          © {new Date().getFullYear()} Babydays. All rights reserved.
+          © {new Date().getFullYear()} Aura Fashions. All rights reserved.
         </p>
 
         {/* Payment badges */}

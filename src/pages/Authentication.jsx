@@ -477,7 +477,7 @@ export default function Authentication() {
                 </h1>
 
                 <p className="mt-1 text-xs leading-relaxed text-gray-500 text-center">
-                  Sign in to continue shopping with Babydays.
+                  Sign in to continue shopping with Aura Fashions.
                 </p>
               </div>
 
@@ -535,12 +535,12 @@ export default function Authentication() {
                 type="submit"
                 disabled={loading}
               >
-                {loading ? "Signing In..." : "Sign In"}
+                {loading ? "Please wait..." : "Sign In"}
                 <ArrowRight size={17} />
               </button>
 
               <p className="text-center text-xs text-gray-500">
-                New to Babydays?{" "}
+                New to Aura Fashions?{" "}
                 <button
                   className="font-semibold text-indigo-600 hover:text-indigo-800 cursor-pointer"
                   type="button"
@@ -575,7 +575,7 @@ export default function Authentication() {
                 </h1>
 
                 <p className="mt-1 text-xs leading-relaxed text-gray-500 text-center">
-                  Join Babydays and discover your style.
+                  Join Aura Fashions and discover your style.
                 </p>
               </div>
 

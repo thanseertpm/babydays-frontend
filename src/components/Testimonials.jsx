@@ -205,7 +205,7 @@ const Testimonials = () => {
                     </h3>
 
                     <p className="mt-1 truncate text-xs text-gray-500">
-                      {item.product_title || "Babydays"}
+                      {item.product_title || "Aura Fashions"}
                     </p>
                   </div>
                 </div>

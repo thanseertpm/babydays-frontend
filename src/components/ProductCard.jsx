@@ -190,7 +190,7 @@ export default function ProductCard({
           ) : (
             <div className="flex h-full w-full items-center justify-center bg-[#f3f2ef]">
               <span className="font-serif text-2xl tracking-[4px] text-[#9b8a76]">
-                BABYDAYS
+                AURA
               </span>
             </div>
           )}

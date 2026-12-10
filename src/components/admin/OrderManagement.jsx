@@ -26,8 +26,8 @@ import api from "../../services/api";
 const ORDER_ENDPOINTS = {
   orders: "/admin/controls/orders/",
 
-  orderManage: (orderNumber, itemId) =>
-    `/admin/controls/orders/${encodeURIComponent(orderNumber)}/items/${itemId}/manage/`,
+  orderManage: (orderNumber) =>
+    `/admin/controls/orders/${encodeURIComponent(orderNumber)}/manage/`,
 };
 
 const PAGE_SIZE = 10;
@@ -202,32 +202,38 @@ function Pagination({ page, total, onPageChange, loading = false }) {
    ORDER STATUS TRANSITIONS
    ========================================================= */
 
-function getAdminOrderItemStatusOptions(item) {
+function getAdminOrderStatusOptions(order) {
   const statusOptions = {
-    placed: [{ value: "shipped", label: "Shipped" }],
+    placed: [
+      { value: "placed", label: "Placed" },
+      { value: "shipped", label: "Shipped" },
+      { value: "cancelled", label: "Cancelled" },
+    ],
 
-    shipped: [{ value: "delivered", label: "Delivered" }],
+    shipped: [
+      { value: "shipped", label: "Shipped" },
+      { value: "delivered", label: "Delivered" },
+    ],
 
-    delivered: [],
-    cancelled: [],
-    return_requested: [],
-    returned: [],
+    delivered: [{ value: "delivered", label: "Delivered" }],
+
+    cancelled: [{ value: "cancelled", label: "Cancelled" }],
+
+    return_requested: [
+      { value: "return_requested", label: "Return Requested" },
+    ],
+
+    returned: [{ value: "returned", label: "Returned" }],
   };
 
-  return statusOptions[item.status] || [];
-}
-
-function getOrderStatusSummary(order) {
-  const items = order.items || [];
-
-  if (!items.length) return [];
-
-  const counts = items.reduce((result, item) => {
-    result[item.status] = (result[item.status] || 0) + 1;
-    return result;
-  }, {});
-
-  return Object.entries(counts);
+  return (
+    statusOptions[order.status] || [
+      {
+        value: order.status,
+        label: order.status_label || order.status,
+      },
+    ]
+  );
 }
 
 /* =========================================================
@@ -245,6 +251,7 @@ export default function OrderManagement() {
   /* LOADING */
 
   const [ordersLoading, setOrdersLoading] = useState(false);
+  const [orderSaving, setOrderSaving] = useState(false);
 
   /* SEARCH AND FILTERS */
 
@@ -264,10 +271,9 @@ export default function OrderManagement() {
 
   /* FORM */
 
-  const [itemStatusForms, setItemStatusForms] = useState({});
-  const [itemSavingId, setItemSavingId] = useState(null);
-
-  const orderSaving = itemSavingId !== null;
+  const [orderForm, setOrderForm] = useState({
+    status: "placed",
+  });
 
   /* FEEDBACK */
 
@@ -336,13 +342,10 @@ export default function OrderManagement() {
   function openOrderManage(order) {
     setSelectedOrder(order);
 
-    const initialStatuses = {};
-
-    (order.items || []).forEach((item) => {
-      initialStatuses[item.id] = item.status;
+    setOrderForm({
+      status: order.status || "placed",
     });
 
-    setItemStatusForms(initialStatuses);
     setOrderError("");
     setOrderModalOpen(true);
   }
@@ -355,72 +358,65 @@ export default function OrderManagement() {
     setOrderError("");
   }
 
+  function updateOrderForm(field, value) {
+    setOrderForm((previous) => ({
+      ...previous,
+      [field]: value,
+    }));
+  }
+
+  /* =======================================================
+     ORDER STATUS LOCKING
+     ======================================================= */
+
+  const lockedOrderStatuses = [
+    "delivered",
+    "cancelled",
+    "return_requested",
+    "returned",
+  ];
+
+  const isOrderStatusLocked =
+    selectedOrder && lockedOrderStatuses.includes(selectedOrder.status);
+
+  const hasOrderStatusChanged =
+    selectedOrder && orderForm.status !== selectedOrder.status;
+
   /* =======================================================
      SAVE ORDER CHANGES
      ======================================================= */
 
-  async function saveOrderItemStatus(item) {
-    const newStatus = itemStatusForms[item.id];
-
+  async function saveOrderChanges() {
     if (
       !selectedOrder ||
-      !newStatus ||
-      newStatus === item.status ||
-      itemSavingId !== null
+      orderSaving ||
+      !hasOrderStatusChanged ||
+      isOrderStatusLocked
     ) {
       return;
     }
 
-    const allowedOptions = getAdminOrderItemStatusOptions(item);
-
-    if (!allowedOptions.some((option) => option.value === newStatus)) {
-      return;
-    }
-
-    setItemSavingId(item.id);
+    setOrderSaving(true);
     setOrderError("");
 
     try {
       const response = await api.patch(
-        ORDER_ENDPOINTS.orderManage(selectedOrder.order_number, item.id),
+        ORDER_ENDPOINTS.orderManage(selectedOrder.order_number),
         {
-          status: newStatus,
+          status: orderForm.status,
         },
       );
 
-      const updatedOrder = response?.data?.data;
-
-      if (updatedOrder?.items) {
-        setSelectedOrder(updatedOrder);
-
-        const updatedStatuses = {};
-
-        updatedOrder.items.forEach((orderItem) => {
-          updatedStatuses[orderItem.id] = orderItem.status;
-        });
-
-        setItemStatusForms(updatedStatuses);
-      } else {
-        setSelectedOrder((previous) => ({
-          ...previous,
-          items: previous.items.map((orderItem) =>
-            orderItem.id === item.id
-              ? { ...orderItem, status: newStatus }
-              : orderItem,
-          ),
-        }));
-
-        setItemStatusForms((previous) => ({
-          ...previous,
-          [item.id]: newStatus,
-        }));
-      }
-
       await loadOrders();
+
+      // Close modal after successful update
+      setOrderModalOpen(false);
+      setSelectedOrder(null);
+      setOrderError("");
     } catch (err) {
-      setOrderError(getError(err) || "Unable to update this product status.");
+      setOrderError(getError(err) || "Unable to update this order.");
     } finally {
-      setItemSavingId(null);
+      setOrderSaving(false);
     }
   }
 
@@ -606,7 +602,6 @@ export default function OrderManagement() {
             <thead>
               <tr>
                 {[
-                  "Action",
                   "Order",
                   "Customer",
                   "Items",
@@ -614,6 +609,7 @@ export default function OrderManagement() {
                   "Payment",
                   "Status",
                   "Order Date",
+                  "Action",
                 ].map((heading) => (
                   <th key={heading} className={tableHeadClass}>
                     {heading}
@@ -639,17 +635,6 @@ export default function OrderManagement() {
               ) : orders.length ? (
                 orders.map((order) => (
                   <tr key={order.id} className="transition hover:bg-[#faf9f6]">
-                    <td className={tableCellClass}>
-                      <button
-                        type="button"
-                        onClick={() => openOrderManage(order)}
-                        className="inline-flex items-center gap-2 rounded-lg border border-[#e5dfd3] bg-white px-3.5 py-2 text-xs font-bold text-[#8c704d] transition hover:border-[#8c704d] hover:bg-[#f8f5ef]"
-                      >
-                        <Eye size={14} />
-                        Manage
-                      </button>
-                    </td>
-
                     <td className={tableCellClass}>
                       <strong className="block text-[#28271f]">
                         {order.order_number}
@@ -701,23 +686,29 @@ export default function OrderManagement() {
                     </td>
 
                     <td className={tableCellClass}>
-                      <div className="flex max-w-[180px] flex-wrap gap-1.5">
-                        {getOrderStatusSummary(order).map(([status, count]) => (
-                          <span
-                            key={status}
-                            className={`rounded-full px-2 py-1 text-[10px] font-semibold capitalize ${
-                              orderStatusStyles[status] ||
-                              "bg-gray-100 text-gray-600"
-                            }`}
-                          >
-                            {status.replaceAll("_", " ")}: {count}
-                          </span>
-                        ))}
-                      </div>
+                      <span
+                        className={`inline-block rounded-full px-2.5 py-1 text-xs font-semibold capitalize ${
+                          orderStatusStyles[order.status] ||
+                          "bg-gray-100 text-gray-600"
+                        }`}
+                      >
+                        {order.status_label || order.status}
+                      </span>
                     </td>
 
                     <td className={tableCellClass}>
                       {formatDate(order.created_at)}
+                    </td>
+
+                    <td className={tableCellClass}>
+                      <button
+                        type="button"
+                        onClick={() => openOrderManage(order)}
+                        className="inline-flex items-center gap-2 rounded-lg border border-[#e5dfd3] bg-white px-3.5 py-2 text-xs font-bold text-[#8c704d] transition hover:border-[#8c704d] hover:bg-[#f8f5ef]"
+                      >
+                        <Eye size={14} />
+                        Manage
+                      </button>
                     </td>
                   </tr>
                 ))
@@ -770,7 +761,7 @@ export default function OrderManagement() {
                 </h2>
 
                 <p className="mt-1 text-xs text-[#858276]">
-                  Manage fulfilment and delivery status for individual products.
+                  Manage order fulfilment and delivery status.
                 </p>
               </div>
 
@@ -827,11 +818,18 @@ export default function OrderManagement() {
                     {formatDate(selectedOrder.created_at, true)}
                   </p>
 
-                  <p className="mt-3 text-xs text-[#858276]">Product count</p>
-
-                  <p className="mt-1 text-sm font-semibold text-[#28271f]">
-                    {selectedOrder.items?.length || 0} products
+                  <p className="mt-3 text-xs text-[#858276]">
+                    Current order status
                   </p>
+
+                  <span
+                    className={`mt-1 inline-block rounded-full px-2.5 py-1 text-xs font-semibold capitalize ${
+                      orderStatusStyles[selectedOrder.status] ||
+                      "bg-gray-100 text-gray-600"
+                    }`}
+                  >
+                    {selectedOrder.status_label || selectedOrder.status}
+                  </span>
                 </div>
               </div>
 
@@ -1044,148 +1042,62 @@ export default function OrderManagement() {
                 </div>
               </section>
 
-              {/* PRODUCT STATUS MANAGEMENT */}
+              {/* ORDER STATUS MANAGEMENT */}
 
               <section className="rounded-xl border border-[#eae8e0] p-4">
                 <div className="mb-4 flex items-center gap-2">
                   <Truck size={17} className="text-[#8c704d]" />
 
                   <h3 className="text-sm font-bold text-[#28271f]">
-                    Product Status Management
+                    Order Status Management
                   </h3>
                 </div>
 
-                <div className="space-y-4">
-                  {(selectedOrder.items || []).map((item) => {
-                    const options = getAdminOrderItemStatusOptions(item);
-                    const currentStatus =
-                      itemStatusForms[item.id] ?? item.status;
+                <label className="mb-2 block text-xs font-semibold text-[#555247]">
+                  Update order status
+                </label>
 
-                    const isSaving = itemSavingId === item.id;
-                    const hasChanged = currentStatus !== item.status;
-                    const isLocked = options.length === 0;
+                <select
+                  value={orderForm.status}
+                  onChange={(event) =>
+                    updateOrderForm("status", event.target.value)
+                  }
+                  disabled={orderSaving || isOrderStatusLocked}
+                  className={`${inputClass} disabled:cursor-not-allowed disabled:bg-[#f7f6f2] disabled:text-[#858276]`}
+                >
+                  {getAdminOrderStatusOptions(selectedOrder).map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
 
-                    return (
-                      <div
-                        key={item.id}
-                        className="rounded-xl border border-[#eae8e0] p-4"
-                      >
-                        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                          <div className="min-w-0">
-                            <p className="text-sm font-semibold text-[#28271f]">
-                              {item.product_title}
-                            </p>
+                {isOrderStatusLocked ? (
+                  <p className="mt-2 text-xs text-[#858276]">
+                    {selectedOrder.status === "delivered"
+                      ? "This order has been delivered. Order status can no longer be changed here."
+                      : selectedOrder.status === "cancelled"
+                        ? "This order has been cancelled. Order status can no longer be changed."
+                        : "This order is being handled through Return Management. Manage the return request there."}
+                  </p>
+                ) : (
+                  <p className="mt-2 text-[10px] text-[#aaa69a]">
+                    Update the order as it moves from placed to shipped and
+                    delivered.
+                  </p>
+                )}
 
-                            <p className="mt-1 text-xs text-[#858276]">
-                              {item.variant_label || "No variant"} · Qty:{" "}
-                              {item.quantity}
-                            </p>
+                {selectedOrder.delivered_at && (
+                  <p className="mt-3 text-xs text-[#858276]">
+                    Delivered on: {formatDate(selectedOrder.delivered_at, true)}
+                  </p>
+                )}
 
-                            <span
-                              className={`mt-2 inline-block rounded-full px-2.5 py-1 text-xs font-semibold capitalize ${
-                                orderStatusStyles[item.status] ||
-                                "bg-gray-100 text-gray-600"
-                              }`}
-                            >
-                              {item.status_label ||
-                                item.status?.replaceAll("_", " ")}
-                            </span>
-                          </div>
-
-                          <div className="flex flex-col gap-2 sm:w-56">
-                            <select
-                              value={currentStatus}
-                              onChange={(event) =>
-                                setItemStatusForms((previous) => ({
-                                  ...previous,
-                                  [item.id]: event.target.value,
-                                }))
-                              }
-                              disabled={orderSaving || isLocked}
-                              className={`${inputClass} disabled:cursor-not-allowed disabled:bg-[#f7f6f2]`}
-                            >
-                              <option value={item.status}>
-                                {item.status_label ||
-                                  item.status?.replaceAll("_", " ")}
-                              </option>
-
-                              {options.map((option) => (
-                                <option key={option.value} value={option.value}>
-                                  {option.label}
-                                </option>
-                              ))}
-                            </select>
-
-                            <button
-                              type="button"
-                              onClick={() => saveOrderItemStatus(item)}
-                              disabled={orderSaving || !hasChanged || isLocked}
-                              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#8c704d] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#765d3e] disabled:cursor-not-allowed disabled:opacity-50"
-                            >
-                              {isSaving ? (
-                                <>
-                                  <LoaderCircle
-                                    size={14}
-                                    className="animate-spin"
-                                  />
-                                  Saving...
-                                </>
-                              ) : (
-                                <>
-                                  <Save size={14} />
-                                  Update Status
-                                </>
-                              )}
-                            </button>
-                          </div>
-                        </div>
-
-                        {(item.shipped_at ||
-                          item.delivered_at ||
-                          item.cancelled_at) && (
-                          <div className="mt-3 border-t border-[#f0eee8] pt-3">
-                            {item.shipped_at && (
-                              <p className="text-xs text-[#858276]">
-                                Shipped: {formatDate(item.shipped_at, true)}
-                              </p>
-                            )}
-
-                            {item.delivered_at && (
-                              <p className="mt-1 text-xs text-green-700">
-                                Delivered: {formatDate(item.delivered_at, true)}
-                              </p>
-                            )}
-
-                            {item.cancelled_at && (
-                              <p className="mt-1 text-xs text-red-600">
-                                Cancelled: {formatDate(item.cancelled_at, true)}
-                              </p>
-                            )}
-                          </div>
-                        )}
-
-                        {item.status === "return_requested" && (
-                          <p className="mt-3 text-xs text-amber-700">
-                            This product is being handled through Return
-                            Management.
-                          </p>
-                        )}
-
-                        {item.status === "returned" && (
-                          <p className="mt-3 text-xs text-purple-700">
-                            This product has been returned.
-                          </p>
-                        )}
-                      </div>
-                    );
-                  })}
-
-                  {!selectedOrder.items?.length && (
-                    <p className="py-5 text-center text-xs text-[#858276]">
-                      No products available.
-                    </p>
-                  )}
-                </div>
+                {selectedOrder.cancelled_at && (
+                  <p className="mt-2 text-xs text-red-600">
+                    Cancelled on: {formatDate(selectedOrder.cancelled_at, true)}
+                  </p>
+                )}
               </section>
 
               {/* MODAL ERROR */}
@@ -1199,7 +1111,7 @@ export default function OrderManagement() {
 
             {/* FOOTER */}
 
-            <div className="flex justify-end border-t border-[#eae8e0] bg-[#faf9f6] px-5 py-4 sm:px-7">
+            <div className="flex flex-col-reverse justify-between gap-3 border-t border-[#eae8e0] bg-[#faf9f6] px-5 py-4 sm:flex-row sm:items-center sm:px-7">
               <button
                 type="button"
                 onClick={closeOrderManage}
@@ -1207,6 +1119,27 @@ export default function OrderManagement() {
                 className="rounded-lg border border-[#e5dfd3] bg-white px-5 py-2.5 text-xs font-bold text-[#858276] transition hover:bg-[#f5f4f0] disabled:opacity-50"
               >
                 Close
+              </button>
+
+              <button
+                type="button"
+                onClick={saveOrderChanges}
+                disabled={
+                  orderSaving || !hasOrderStatusChanged || isOrderStatusLocked
+                }
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#8c704d] px-6 py-2.5 text-xs font-bold text-white transition hover:bg-[#765d3e] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {orderSaving ? (
+                  <>
+                    <LoaderCircle size={15} className="animate-spin" />
+                    Saving...
+                  </>
+                ) : (
+                  <>
+                    <Save size={15} />
+                    Save Changes
+                  </>
+                )}
               </button>
             </div>
           </div>
