@@ -197,9 +197,9 @@ export default function NewArrivals() {
             Unable to load new arrivals. Please try again later.
           </div>
         ) : products.length === 0 ? (
-          <div className="flex min-h-40 items-center justify-center text-center text-sm text-[#777]">
+          <p className="py-5 text-[13px] leading-relaxed text-[#777]">
             No new arrivals available right now.
-          </div>
+          </p>
         ) : (
           /* Responsive product grid */
           <div className="grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 sm:gap-x-4 sm:gap-y-8 md:gap-x-5 lg:grid-cols-4 lg:gap-x-6 xl:grid-cols-6 xl:gap-x-5">
