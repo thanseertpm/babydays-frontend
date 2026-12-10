@@ -44,7 +44,7 @@ const PAGE_TITLES = {
   },
   reviews: {
     title: "My Reviews",
-    description: "Your feedback on products from Aura Fashions.",
+    description: "Your feedback on products from Babydays.",
   },
   profile: {
     title: "My Profile",
@@ -642,7 +642,7 @@ const showToast = useCallback((message, type = "success") => {
         <div className="mb-[22px] flex items-center justify-between gap-3 sm:mb-[30px] sm:gap-6">
           <div className="min-w-0">
             <p className="mb-[9px] text-[11px] font-bold tracking-[1.8px] text-[#737373]">
-              YOUR AURA FASHIONS ACCOUNT
+              YOUR BABYDAYS ACCOUNT
             </p>
 
             <h1 className="text-[23px] font-bold leading-tight tracking-[-0.7px] sm:text-[27px] sm:tracking-[-1.1px] lg:text-[clamp(25px,3vw,35px)]">
@@ -681,7 +681,7 @@ const showToast = useCallback((message, type = "success") => {
                   className="truncate text-[11px] text-[#737373]"
                   title={email}
                 >
-                  {email || "Aura Fashions customer"}
+                  {email || "Babydays customer"}
                 </span>
               </div>
             </div>
@@ -1471,7 +1471,7 @@ function ProfilePanel({ user }) {
         <div className="min-w-0">
           <h3 className="text-[17px] font-bold">{username}</h3>
           <p className="mt-1.5 text-xs text-[#737373]">
-            Your Aura Fashions profile
+            Your Babydays profile
           </p>
         </div>
       </div>
@@ -2261,7 +2261,7 @@ function AccountPanel({ user, showToast, refreshUser }) {
                 </h3>
 
                 <p className="mt-1 text-xs text-[#737373]">
-                  Update your Aura Fashions account username.
+                  Update your Babydays account username.
                 </p>
               </div>
 

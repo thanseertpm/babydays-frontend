@@ -53,7 +53,7 @@ export default function CartPage() {
   const getTitle = (item) => {
     const product = getProduct(item);
 
-    return product.title ?? item.product_title ?? item.title ?? "Aura product";
+    return product.title ?? item.product_title ?? item.title ?? "Babydays product";
   };
 
   const getVariant = (item) => item.variant_detail ?? item.variant ?? {};
@@ -236,7 +236,7 @@ export default function CartPage() {
         </h1>
 
         <p className="mt-3 mb-7 text-sm text-[#77716c]">
-          Discover something beautiful from Aura Fashions.
+          Discover something beautiful from Babydays.
         </p>
 
         <Link
@@ -328,7 +328,7 @@ export default function CartPage() {
                         />
                       ) : (
                         <div className="grid h-full w-full place-items-center text-center text-xs text-[#9a8878]">
-                          Aura Fashions
+                          Babydays
                         </div>
                       )}
                     </Link>
@@ -551,14 +551,14 @@ export default function CartPage() {
                         />
                       ) : (
                         <div className="grid h-full place-items-center text-[10px] text-[#9a8878]">
-                          Aura
+                          BABYDAYS
                         </div>
                       )}
                     </div>
 
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-medium text-[#282421]">
-                        {item.product_title ?? "Aura product"}
+                        {item.product_title ?? "Babydays product"}
                       </p>
 
                       {item.variant_label && (

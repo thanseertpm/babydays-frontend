@@ -575,7 +575,7 @@ export default function CheckoutPage() {
         currency: paymentOrder.currency || "INR",
         order_id: razorpayOrderId,
 
-        name: "Aura Fashions",
+        name: "Babydays",
         description: "Order payment",
 
         prefill: {
@@ -692,7 +692,7 @@ export default function CheckoutPage() {
           </div>
 
           <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-gray-400">
-            Aura Fashions
+            Babydays
           </p>
 
           <h1 className="text-3xl font-bold text-gray-900">
@@ -787,7 +787,7 @@ export default function CheckoutPage() {
         <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-gray-400">
-              AURA FASHIONS
+              BABYDAYS
             </p>
 
             <h1 className="mt-2 text-3xl font-bold text-gray-900">Checkout</h1>

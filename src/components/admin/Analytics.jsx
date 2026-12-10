@@ -547,7 +547,7 @@ export default function Analytics() {
         })),
       ];
 
-      downloadCSV("aura-store-analytics.csv", rows);
+      downloadCSV("Babydays-store-analytics.csv", rows);
     } finally {
       setExporting(false);
     }

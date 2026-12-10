@@ -388,11 +388,11 @@ export default function Header() {
             lg:col-auto lg:row-auto lg:w-[140px]
             lg:justify-self-start
           "
-          aria-label="Aura Fashions"
+          aria-label="Babydays"
         >
           <img
             src={shop?.logo || "/logo-sm.png"}
-            alt={shop?.name || "Aura Fashions"}
+            alt={shop?.name || "Babydays"}
             className="block max-h-[49px] w-full object-contain sm:max-h-[54px]"
           />
         </Link>
