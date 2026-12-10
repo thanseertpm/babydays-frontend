@@ -477,7 +477,7 @@ export default function Authentication() {
                 </h1>
 
                 <p className="mt-1 text-xs leading-relaxed text-gray-500 text-center">
-                  Sign in to continue shopping with Aura Fashions.
+                  Sign in to continue shopping with Babydays.
                 </p>
               </div>
 
@@ -540,7 +540,7 @@ export default function Authentication() {
               </button>
 
               <p className="text-center text-xs text-gray-500">
-                New to Aura Fashions?{" "}
+                New to Babydays?{" "}
                 <button
                   className="font-semibold text-indigo-600 hover:text-indigo-800 cursor-pointer"
                   type="button"
@@ -575,7 +575,7 @@ export default function Authentication() {
                 </h1>
 
                 <p className="mt-1 text-xs leading-relaxed text-gray-500 text-center">
-                  Join Aura Fashions and discover your style.
+                  Join Babydays and discover your style.
                 </p>
               </div>
 

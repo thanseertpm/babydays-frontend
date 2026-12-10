@@ -120,7 +120,7 @@ export default function Wishlist() {
           </h1>
 
           <p className="mt-3 mb-7 max-w-[430px] text-sm leading-8 text-[#77716c]">
-            Save your favourite pieces from Aura Fashions and find them here
+            Save your favourite pieces from Babydays and find them here
             whenever you return.
           </p>
 
@@ -165,7 +165,7 @@ export default function Wishlist() {
           aria-label="Wishlist products"
         >
           {wishlistItems.map((item) => {
-            const title = item.product_title ?? "Aura product";
+            const title = item.product_title ?? "Babydays product";
 
             const categorySlug = item.category_slug;
             const productSlug = item.product_slug;
@@ -209,7 +209,7 @@ export default function Wishlist() {
                       />
                     ) : (
                       <div className="grid h-full w-full place-items-center p-3 text-center text-[13px] text-[#9a8878]">
-                        Aura Fashions
+                        Babydays
                       </div>
                     )}
                   </Link>

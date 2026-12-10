@@ -104,7 +104,7 @@ export default function CategorySection() {
                   />
                 ) : (
                   <div className="absolute inset-0 grid place-items-center bg-gradient-to-br from-[#e8e0d7] to-[#c9b9a8] text-2xl font-semibold tracking-[4px] text-white">
-                    AURA
+                    BABYDAYS
                   </div>
                 )}
 

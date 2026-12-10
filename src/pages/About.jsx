@@ -1,4 +1,3 @@
-
 import {
   ArrowRight,
   CheckCircle2,
@@ -7,7 +6,6 @@ import {
   ShieldCheck,
   ShoppingBag,
   Sparkles,
-  Truck,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -47,7 +45,7 @@ const About = () => {
 
         <div className="relative mx-auto max-w-6xl text-center">
           <p className="mb-5 text-xs font-semibold uppercase tracking-[0.4em] text-gray-400">
-            Welcome to Aura Fashions
+            Welcome to Babydays
           </p>
 
           <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
@@ -83,11 +81,11 @@ const About = () => {
           </h2>
 
           <p className="mt-6 text-sm leading-8 text-gray-600">
-            <strong className="text-gray-900">Aura Fashions</strong> is an
-            online shopping destination specializing in men's fashion,
-            lifestyle products, and everyday essentials. We bring together a
-            diverse collection of products to make discovering your style
-            simple and convenient.
+            <strong className="text-gray-900">Babydays</strong> is an online
+            shopping destination specializing in men's fashion, lifestyle
+            products, and everyday essentials. We bring together a diverse
+            collection of products to make discovering your style simple and
+            convenient.
           </p>
 
           <p className="mt-4 text-sm leading-8 text-gray-600">
@@ -107,7 +105,7 @@ const About = () => {
           <div className="flex min-h-[350px] items-center justify-center rounded-2xl bg-gray-100 p-8 sm:min-h-[430px]">
             <div className="text-center">
               <p className="text-5xl font-black tracking-[0.15em] sm:text-6xl">
-                AURA
+                BABYDAYS
               </p>
               <div className="mx-auto my-4 h-px w-24 bg-gray-400" />
               <p className="text-sm font-semibold tracking-[0.45em] text-gray-500">
@@ -180,13 +178,12 @@ const About = () => {
             <h2 className="text-3xl font-bold leading-tight">
               Your Style.
               <span className="block text-gray-400">Your Choice.</span>
-              Your Aura.
             </h2>
 
             <p className="mt-5 text-sm leading-7 text-gray-300">
               We believe shopping should be simple, enjoyable, and convenient.
-              Aura Fashions brings fashion and everyday essentials together in
-              one place.
+              Babydays brings fashion and everyday essentials together in one
+              place.
             </p>
           </div>
 
@@ -222,12 +219,12 @@ const About = () => {
       {/* CALL TO ACTION */}
       <section className="bg-gray-100 px-5 py-16 text-center">
         <h2 className="text-3xl font-bold sm:text-4xl">
-          Find Your Style with Aura.
+          Find Your Style with Babydays.
         </h2>
 
         <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-gray-500">
-          Explore our collection and discover products that match your style
-          and everyday needs.
+          Explore our collection and discover products that match your style and
+          everyday needs.
         </p>
 
         <Link

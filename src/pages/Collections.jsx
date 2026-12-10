@@ -384,7 +384,7 @@ export default function Products() {
           {/* Heading */}
           <div className="order-3 w-full text-center sm:order-1 sm:w-auto sm:text-left">
             <span className="block text-[10px] font-bold tracking-[3px] text-[#876c4b]">
-              AURA FASHIONS
+              BABYDAYS
             </span>
 
             <h1 className="title-font my-2 text-[25px] font-normal leading-tight text-[#22211f] sm:text-[30px]">

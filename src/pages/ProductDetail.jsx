@@ -741,7 +741,7 @@ const showToast = useCallback((message, type = "success") => {
                 />
               ) : (
                 <div className="flex h-full min-h-[400px] items-center justify-center text-sm text-gray-400">
-                  Aura Fashions
+                  Babydays
                 </div>
               )}
 

@@ -78,7 +78,7 @@ export default function Category() {
           {/* Heading */}
           <div className="min-w-0">
             <span className="mb-2 block text-[10px] font-bold leading-[1.5] tracking-[3px] text-[#876c4b]">
-              AURA FASHIONS
+              BABYDAYS
             </span>
 
             <h2 className="font-serif text-[27px] font-normal leading-[1.3] text-[#22211f] max-[700px]:text-2xl">
@@ -204,7 +204,7 @@ export default function Category() {
                     />
                   ) : (
                     <div className="flex size-full items-center justify-center bg-[#f0ede7] font-serif text-[25px] tracking-[4px] text-[#9b876d]">
-                      AURA
+                      BABYDAYS
                     </div>
                   )}
 

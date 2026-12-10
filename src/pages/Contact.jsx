@@ -20,12 +20,12 @@ const topics = [
 const contactCards = [
   {
     title: "EMAIL",
-    value: "shop.aurafashions@gmail.com",
+    value: "shop.babydays@gmail.com",
     description: "For order updates, sizing advice & support",
 
     action: "Send an email",
     icon: Mail,
-    href: "mailto:shop.aurafashions@gmail.com",
+    href: "mailto:shop.babydays@gmail.com",
   },
   {
     title: "PHONE",
@@ -38,7 +38,7 @@ const contactCards = [
   },
   {
     title: "SHOP",
-    value: "Aura Fashions, Kazhakootam, Trivandrum, Kerala",
+    value: "Babydays, Kazhakootam, Trivandrum, Kerala",
     description: "Store visits & tactile fabric styling sessions",
 
     action: "Get directions",
@@ -51,7 +51,7 @@ const contactCards = [
     description: "Sunday by private appointment only",
     action: "Book appointment",
     icon: Clock,
-    href: "mailto:shop.aurafashions@gmail.com",
+    href: "mailto:shop.babydays@gmail.com",
   },
 ];
 

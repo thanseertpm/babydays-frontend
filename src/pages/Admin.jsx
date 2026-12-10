@@ -387,7 +387,7 @@ export default function AdminPage() {
         <div className="flex h-[76px] shrink-0 items-center justify-center border-b border-white/10 px-6">
           <img
             src="/logo-sm.png"
-            alt="Aura logo"
+            alt="Babydays logo"
             className="h-11 object-contain invert"
           />
 
