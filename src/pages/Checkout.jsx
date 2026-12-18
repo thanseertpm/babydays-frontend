@@ -211,7 +211,7 @@ export default function CheckoutPage() {
 
   const discountedSubtotal = Math.max(subtotal - couponDiscount, 0);
 
-  const shipping = discountedSubtotal > 999 ? 0 : 100;
+  const shipping = discountedSubtotal > 999 ? 0 : 1;
 
   const total = discountedSubtotal + shipping;
 
