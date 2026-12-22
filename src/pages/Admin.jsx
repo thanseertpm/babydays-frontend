@@ -483,7 +483,7 @@ export default function AdminPage() {
           >
             <LogOut size={16} />
 
-            <span>{loggingOut ? "Logging out..." : "Logout"}</span>
+            <span className="hidden sm:block">{loggingOut ? "Logging out..." : "Logout"}</span>
           </button>
         </header>
 

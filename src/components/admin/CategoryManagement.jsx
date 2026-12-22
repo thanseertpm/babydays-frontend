@@ -647,7 +647,7 @@ const CategoryManagement = () => {
   return (
     <div className="w-full space-y-6">
       {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="hidden sm:flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">
             Category Management
@@ -722,12 +722,29 @@ const CategoryManagement = () => {
       <div className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6">
         {/* Search and list heading */}
 
-        <div className="flex flex-col gap-1  pb-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="hidden sm:flex flex-col gap-1  pb-4 sm:flex-row sm:items-center sm:justify-between">
           <h2 className="font-semibold text-gray-900">Categories</h2>
 
           <p className="text-xs text-gray-500">
             Showing {startItem} - {endItem} of {count} categories
           </p>
+        </div>
+
+        <div className="sm:hidden flex items-center justify-between  pb-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="font-semibold text-gray-900">Categories</h2>
+
+            <p className="text-xs text-gray-500 mt-1">
+              Showing {startItem} - {endItem} of {count} categories
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={openCreateModal}
+            className="inline-flex items-center gap-2 rounded-lg bg-gray-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-gray-700"
+          >
+            <Plus size={18} />
+          </button>
         </div>
         {/* Loading */}
         {loading ? (
@@ -768,7 +785,7 @@ const CategoryManagement = () => {
         ) : (
           <>
             {/* Category Cards */}
-            <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-3 xl:grid-cols-4">
               {categories.map((category) => (
                 <div
                   key={category.id}
@@ -780,7 +797,7 @@ const CategoryManagement = () => {
                       <img
                         src={category.image}
                         alt={category.title}
-                        className="h-full w-full transition duration-300 group-hover:scale-105"
+                        className="mx-auto h-full sm:w-full transition duration-300 group-hover:scale-105"
                       />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center">
@@ -798,14 +815,14 @@ const CategoryManagement = () => {
                         </h3>
 
                         {category.slug && (
-                          <p className="mt-1 truncate text-xs text-gray-500">
+                          <p className="hidden sm:block mt-1 truncate text-xs text-gray-500">
                             {category.slug}
                           </p>
                         )}
                       </div>
                     </div>
 
-                    <div className="mt-4 flex items-center gap-2 border-t border-gray-100 pt-3 text-xs text-gray-500">
+                    <div className="mt-2 sm:mt-4 flex items-center gap-2 border-t border-gray-100 pt-0 sm:pt-3 text-xs text-gray-500">
                       <CalendarDays size={15} />
 
                       <span>Created: {formatDate(category.created_at)}</span>
@@ -838,7 +855,7 @@ const CategoryManagement = () => {
 
             {/* Pagination */}
             {/* Backend Pagination */}
-            <div className="mt-7 flex flex-col gap-4 border-t border-gray-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className=" hidden mt-7 sm:flex flex-col gap-4 border-t border-gray-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs text-gray-500">
                 Page {page} of {totalPages}
               </p>
@@ -853,6 +870,35 @@ const CategoryManagement = () => {
                   <ChevronLeft size={17} />
                   Previous
                 </button>
+
+                <button
+                  type="button"
+                  disabled={page >= totalPages || loading}
+                  onClick={() =>
+                    setPage((prev) => Math.min(totalPages, prev + 1))
+                  }
+                  className="inline-flex items-center gap-1 rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-600 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  Next
+                  <ChevronRight size={17} />
+                </button>
+              </div>
+            </div>
+
+            <div className="sm:hidden mt-7 flex flex-col gap-4 border-t border-gray-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-center justify-between gap-3 sm:justify-end">
+                <button
+                  type="button"
+                  disabled={page <= 1 || loading}
+                  onClick={() => setPage((prev) => Math.max(1, prev - 1))}
+                  className="inline-flex items-center gap-1 rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-600 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <ChevronLeft size={17} />
+                  Previous
+                </button>
+                <p className="text-xs text-gray-500">
+                  Page {page} of {totalPages}
+                </p>
 
                 <button
                   type="button"
