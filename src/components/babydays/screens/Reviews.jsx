@@ -94,7 +94,7 @@ export default function Reviews() {
       </div>
 
       {/* Automatic review carousel */}
-      <div className="review-marquee w-full overflow-hidden">
+      <div className="review-marquee w-full overflow-hidden  px-4">
         <div className="review-track flex w-max gap-4 px-2">
 
           {duplicatedReviews.map((review, index) => (

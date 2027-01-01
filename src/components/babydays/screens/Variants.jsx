@@ -116,7 +116,7 @@ export default function Variants() {
           </h2>
 
           {variants.length > 3 && (
-            <div className="absolute right-0 flex items-center gap-1">
+            <div className="hidden absolute right-0 sm:flex items-center gap-1">
               <button
                 type="button"
                 onClick={() => slide(-1)}
