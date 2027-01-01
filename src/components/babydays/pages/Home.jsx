@@ -8,8 +8,9 @@ function Home() {
     <>
       <Hero />
       <Features />
-      <Reviews />
+      
       <Variants />
+      <Reviews />
     </>
   );
 }
