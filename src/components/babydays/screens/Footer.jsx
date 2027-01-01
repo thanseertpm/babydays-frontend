@@ -186,27 +186,27 @@ export default function Footer() {
         <div className="mt-4 flex flex-col gap-2 w-max mx-auto pb-4">
           {shop?.phone && (
             <a
-              className="flex items-center justify-center gap-[9px] text-[14px] leading-[1.7] text-[#686868] no-underline transition-colors hover:text-[#a78656] sm:text-[14px]"
+              className="flex items-center justify-center gap-[9px] text-[12px] leading-[1.7] text-[#686868] no-underline transition-colors hover:text-[#a78656] sm:text-[14px]"
               href={`tel:${shop.phone}`}
             >
-              <Phone size={16} className="mt-0.5 shrink-0 text-[#393939]" />
+              <Phone size={14} className="mt-0.5 shrink-0 text-[#393939]" />
               <span>{shop.phone}</span>
             </a>
           )}
 
           {shop?.email && (
             <a
-              className="flex items-center justify-center gap-[9px] text-[14px] leading-[1.7] text-[#686868] no-underline transition-colors hover:text-[#a78656] sm:text-[14px]"
+              className="flex items-center justify-center gap-[9px] text-[12px] leading-[1.7] text-[#686868] no-underline transition-colors hover:text-[#a78656] sm:text-[14px]"
               href={`mailto:${shop.email}`}
             >
-              <Mail size={16} className="mt-0.5 shrink-0 text-[#393939]" />
+              <Mail size={14} className="mt-0.5 shrink-0 text-[#393939]" />
               <span>{shop.email}</span>
             </a>
           )}
 
           {shop?.location && (
             <div className="flex justify-center items-center gap-[9px] text-[10px] leading-[1.7] text-[#686868] sm:text-[14px]">
-              <MapPin size={16} className="mt-0.5 shrink-0 text-[#393939]" />
+              <MapPin size={14} className="mt-0.5 shrink-0 text-[#393939]" />
 
               {shop.direction_link ? (
                 <a
@@ -218,7 +218,7 @@ export default function Footer() {
                   {shop.location}
                 </a>
               ) : (
-                <span className="flex justify-center items-center gap-[9px] text-[14px] leading-[1.7] text-[#686868] no-underline transition-colors hover:text-[#a78656] sm:text-[14px]">
+                <span className="flex justify-center items-center gap-[9px] text-[12px] leading-[1.7] text-[#686868] no-underline transition-colors hover:text-[#a78656] sm:text-[14px]">
                   {shop.location}
                 </span>
               )}
