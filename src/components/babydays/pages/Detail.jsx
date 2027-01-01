@@ -964,7 +964,7 @@ export default function ProductDetailPage() {
               <div className="flex flex-col items-center gap-1 text-center">
                 <Truck size={19} className="text-[#789583]" />
                 <span className="text-[10px] font-medium text-gray-600">
-                  Delivery
+                  Free Delivery
                 </span>
               </div>
 
