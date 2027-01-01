@@ -7,6 +7,8 @@ import { WishlistProvider } from "./context/WishlistContext.jsx";
 import AdminRoute from "./components/AdminRoute.jsx";
 import Footer from "./components/babydays/screens/Footer.jsx";
 import Header from "./components/babydays/screens/Header.jsx";
+import Detail from "./components/babydays/pages/Detail.jsx";
+
 import AdminPage from "./pages/Admin.jsx";
 import Arrivals from "./pages/Arrivals.jsx";
 import Authentication from "./pages/Authentication.jsx";
@@ -64,6 +66,7 @@ function AppContent() {
         <Route path="/collections" element={<Collections />} />
         <Route path="/categories/:slug" element={<CategoryProducts />} />
         <Route path="/:categorySlug/:slug" element={<ProductDetail />} />
+        <Route path="/:slug" element={<Detail />} />
 
         <Route path="/orders" element={<OrderDetail />} />
 

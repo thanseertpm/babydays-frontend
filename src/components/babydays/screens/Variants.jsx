@@ -162,7 +162,7 @@ export default function Variants() {
             >
               {/* Only the image navigates to product details */}
               <Link
-                to={`/category/${product.category_detail.slug}/product/${product.slug}`}
+                to={`/${product.slug}`}
                 className="
                   aspect-square w-full overflow-hidden
                   rounded-xl bg-[#e5eeec]
