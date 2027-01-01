@@ -183,7 +183,7 @@ export default function ProductDetailPage() {
           "";
 
         const firstImage =
-          availableFiles[0] || productData.main_image || firstVariantImage;
+          availableFiles[0] || firstVariantImage || productData.main_image ;
 
         setSelectedImage(firstImage);
 
