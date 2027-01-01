@@ -1,19 +1,15 @@
-
 import {
-  ArrowLeft,
-  ArrowRight,
-  Heart,
+  Droplets,
+  Leaf,
   Minus,
   Plus,
+  RefreshCw,
+  RotateCcw,
+  Ruler,
   ShieldCheck,
   ShoppingBag,
   Truck,
-  RotateCcw,
   ZoomIn,
-  Leaf,
-  Droplets,
-  Ruler,
-  RefreshCw,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
@@ -63,12 +59,7 @@ const getInitials = (value = "") =>
 export default function ProductDetailPage() {
   const { slug } = useParams();
 
-  const {
-    addToCart,
-    toggleWishlist,
-    isWishlisted,
-    cartItems,
-  } = useCart();
+  const { addToCart, toggleWishlist, isWishlisted, cartItems } = useCart();
 
   const { isAuthenticated, loading: authLoading } = useAuth();
 
@@ -175,20 +166,28 @@ export default function ProductDetailPage() {
           .map(getMediaUrl)
           .filter(Boolean);
 
-        const firstImage =
-          availableFiles[0] || productData.main_image || "";
-
-        setSelectedImage(firstImage);
-
         const variants = Array.isArray(productData.variants)
           ? productData.variants
           : [];
 
         const firstAvailable = variants.find(isVariantAvailable);
 
-        setSelectedVariantId(
-          firstAvailable ? String(firstAvailable.id) : "",
-        );
+        // Image fallback priority:
+        // 1. Product gallery image
+        // 2. Product main image
+        // 3. First available variant image
+        // 4. First variant image
+        const firstVariantImage =
+          firstAvailable?.image ||
+          variants.find((variant) => variant.image)?.image ||
+          "";
+
+        const firstImage =
+          availableFiles[0] || productData.main_image || firstVariantImage;
+
+        setSelectedImage(firstImage);
+
+        setSelectedVariantId(firstAvailable ? String(firstAvailable.id) : "");
 
         setQuantity(1);
       } catch (err) {
@@ -235,13 +234,10 @@ export default function ProductDetailPage() {
   const rating = Number(product?.rating ?? 0);
   const reviews = Array.isArray(product?.reviews) ? product.reviews : [];
 
-  const wishlisted = selectedVariant
-    ? isWishlisted(selectedVariant.id)
-    : false;
+  const wishlisted = selectedVariant ? isWishlisted(selectedVariant.id) : false;
 
   const isVariantInCart = cartItems?.some(
-    (item) =>
-      String(item.variant_id) === String(selectedVariant?.id),
+    (item) => String(item.variant_id) === String(selectedVariant?.id),
   );
 
   // ----------------------------------------------------------
@@ -283,20 +279,14 @@ export default function ProductDetailPage() {
   // ----------------------------------------------------------
 
   const variantTypes = useMemo(
-    () => [
-      ...new Set(
-        variants.map((variant) => variant.type || "Option"),
-      ),
-    ],
+    () => [...new Set(variants.map((variant) => variant.type || "Option"))],
     [variants],
   );
 
-  const selectedVariantType =
-    selectedVariant?.type || variantTypes[0] || "";
+  const selectedVariantType = selectedVariant?.type || variantTypes[0] || "";
 
   const availableTypeVariants = variants.filter(
-    (variant) =>
-      (variant.type || "Option") === selectedVariantType,
+    (variant) => (variant.type || "Option") === selectedVariantType,
   );
 
   // ----------------------------------------------------------
@@ -437,9 +427,7 @@ export default function ProductDetailPage() {
         throw new Error("Unable to start checkout.");
       }
 
-      navigate(
-        `/checkout?session_id=${encodeURIComponent(session.id)}`,
-      );
+      navigate(`/checkout?session_id=${encodeURIComponent(session.id)}`);
     } catch (err) {
       showToast(
         err?.response?.data?.message ||
@@ -472,19 +460,15 @@ export default function ProductDetailPage() {
 
     pendingActionHandled.current = true;
 
-    navigate(
-      `${location.pathname}${location.search}${location.hash}`,
-      {
-        replace: true,
-        state: null,
-      },
-    );
+    navigate(`${location.pathname}${location.search}${location.hash}`, {
+      replace: true,
+      state: null,
+    });
 
     const completeAction = async () => {
       try {
         const variant = variants.find(
-          (item) =>
-            String(item.id) === String(resumeAction.variantId),
+          (item) => String(item.id) === String(resumeAction.variantId),
         );
 
         if (!variant || !isVariantAvailable(variant)) {
@@ -492,19 +476,13 @@ export default function ProductDetailPage() {
           return;
         }
 
-        const requestedQuantity = Number(
-          resumeAction.quantity || 1,
-        );
+        const requestedQuantity = Number(resumeAction.quantity || 1);
 
         if (
           resumeAction.type !== "wishlist" &&
-          (requestedQuantity < 1 ||
-            requestedQuantity > getStock(variant))
+          (requestedQuantity < 1 || requestedQuantity > getStock(variant))
         ) {
-          showToast(
-            `Only ${getStock(variant)} items are available.`,
-            "error",
-          );
+          showToast(`Only ${getStock(variant)} items are available.`, "error");
           return;
         }
 
@@ -529,14 +507,11 @@ export default function ProductDetailPage() {
         }
 
         if (resumeAction.type === "buy_now") {
-          const response = await api.post(
-            "/user/checkout-sessions/",
-            {
-              mode: "buy_now",
-              variant_id: variant.id,
-              quantity: requestedQuantity,
-            },
-          );
+          const response = await api.post("/user/checkout-sessions/", {
+            mode: "buy_now",
+            variant_id: variant.id,
+            quantity: requestedQuantity,
+          });
 
           const session = response?.data?.data;
 
@@ -544,9 +519,7 @@ export default function ProductDetailPage() {
             throw new Error("Unable to start checkout.");
           }
 
-          navigate(
-            `/checkout?session_id=${encodeURIComponent(session.id)}`,
-          );
+          navigate(`/checkout?session_id=${encodeURIComponent(session.id)}`);
         }
       } catch (err) {
         showToast(
@@ -597,9 +570,7 @@ export default function ProductDetailPage() {
   if (error || !product) {
     return (
       <main className="flex min-h-[60vh] flex-col items-center justify-center gap-4 bg-white px-4">
-        <p className="text-sm text-red-600">
-          {error || "Product not found."}
-        </p>
+        <p className="text-sm text-red-600">{error || "Product not found."}</p>
 
         <Link
           to="/collections"
@@ -615,9 +586,7 @@ export default function ProductDetailPage() {
   // Feature and care information
   // ----------------------------------------------------------
 
-  const features = Array.isArray(product.features)
-    ? product.features
-    : [];
+  const features = Array.isArray(product.features) ? product.features : [];
 
   const careInstructions = Array.isArray(product.care_instructions)
     ? product.care_instructions
@@ -632,21 +601,20 @@ export default function ProductDetailPage() {
   return (
     <main className="min-h-screen bg-white px-4 py-5 text-[#292929] sm:px-6 lg:px-10">
       <div className="mx-auto max-w-[1450px]">
-
         {/* Breadcrumb */}
         <nav className="mb-5 flex flex-wrap items-center gap-2 text-[11px] text-gray-500">
           <Link to="/" className="hover:text-black">
             Home
           </Link>
 
-          <span>/</span>
+          {/* <span>/</span> */}
 
-          <Link
+          {/* <Link
             to={`/categories/${product.category_detail?.slug || ""}`}
             className="hover:text-black"
           >
             {product.category_detail?.title || "Collection"}
-          </Link>
+          </Link> */}
 
           <span>/</span>
 
@@ -660,14 +628,12 @@ export default function ProductDetailPage() {
         ==================================================== */}
 
         <section className="grid items-start gap-7 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10">
-
           {/* LEFT: PRODUCT GALLERY */}
 
-          <div className="grid min-w-0 grid-cols-[62px_minmax(0,1fr)] gap-2 sm:grid-cols-[76px_minmax(0,1fr)] sm:gap-3">
-
+          <div className="">
             {/* Thumbnail images */}
 
-            <div className="flex max-h-[520px] flex-col gap-2 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {/* <div className="flex max-h-[520px] flex-col gap-2 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {mediaItems.map((item, index) => (
                 <button
                   key={item.key}
@@ -690,7 +656,7 @@ export default function ProductDetailPage() {
                 </button>
               ))}
 
-              {/* Variant thumbnails */}
+     
 
               {variants
                 .filter((variant) => variant.image)
@@ -718,11 +684,11 @@ export default function ProductDetailPage() {
                     />
                   </button>
                 ))}
-            </div>
+            </div> */}
 
             {/* Main image */}
 
-            <div className="relative aspect-[4/4.5] min-h-[320px] overflow-hidden rounded-md bg-[#f4f5f1] sm:min-h-[450px] lg:min-h-[540px]">
+            <div className="relative aspect-[5/5] min-h-[320px] overflow-hidden rounded-md bg-[#f4f5f1] sm:min-h-[450px] lg:min-h-[540px]">
               {selectedImage ? (
                 <img
                   src={selectedImage}
@@ -756,7 +722,6 @@ export default function ProductDetailPage() {
           {/* RIGHT: PRODUCT INFORMATION */}
 
           <div className="min-w-0">
-
             {/* Product title */}
 
             <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#91a99a]">
@@ -815,9 +780,7 @@ export default function ProductDetailPage() {
                   )}
                 </>
               ) : (
-                <span className="text-sm text-gray-500">
-                  Price unavailable
-                </span>
+                <span className="text-sm text-gray-500">Price unavailable</span>
               )}
             </div>
 
@@ -893,8 +856,7 @@ export default function ProductDetailPage() {
               <div className="flex flex-wrap gap-2">
                 {availableTypeVariants.map((variant) => {
                   const available = isVariantAvailable(variant);
-                  const active =
-                    String(variant.id) === selectedVariantId;
+                  const active = String(variant.id) === selectedVariantId;
 
                   return (
                     <button
@@ -953,7 +915,6 @@ export default function ProductDetailPage() {
             {/* Purchase controls */}
 
             <div className="mt-5 grid grid-cols-[105px_minmax(0,1fr)] gap-2 sm:grid-cols-[110px_minmax(0,1fr)_minmax(0,1fr)]">
-
               {/* Quantity */}
 
               <div className="flex h-11 items-center justify-between rounded border border-gray-300 bg-white">
@@ -969,16 +930,12 @@ export default function ProductDetailPage() {
                   <Minus size={14} />
                 </button>
 
-                <span className="text-xs font-semibold">
-                  {quantity}
-                </span>
+                <span className="text-xs font-semibold">{quantity}</span>
 
                 <button
                   type="button"
                   onClick={() =>
-                    setQuantity((current) =>
-                      Math.min(stock, current + 1),
-                    )
+                    setQuantity((current) => Math.min(stock, current + 1))
                   }
                   disabled={!isAvailable || quantity >= stock}
                   aria-label="Increase quantity"
@@ -993,16 +950,12 @@ export default function ProductDetailPage() {
               <button
                 type="button"
                 onClick={() =>
-                  isVariantInCart
-                    ? navigate("/cart")
-                    : handleAddToCart()
+                  isVariantInCart ? navigate("/cart") : handleAddToCart()
                 }
                 disabled={
                   addingToCart ||
                   (!isVariantInCart &&
-                    (!selectedVariant ||
-                      !isAvailable ||
-                      quantity > stock))
+                    (!selectedVariant || !isAvailable || quantity > stock))
                 }
                 className="flex h-11 items-center justify-center gap-2 rounded bg-[#8fa99a] px-3 text-[11px] font-semibold uppercase tracking-wide text-white transition hover:bg-[#789583] disabled:cursor-not-allowed disabled:opacity-50"
               >
@@ -1034,27 +987,6 @@ export default function ProductDetailPage() {
             </div>
 
             {/* Wishlist */}
-
-            <button
-              type="button"
-              onClick={handleWishlist}
-              disabled={updatingWishlist || !selectedVariant}
-              aria-pressed={wishlisted}
-              className={`mt-3 flex w-full items-center justify-center gap-2 rounded border border-gray-200 py-2.5 text-[11px] font-medium transition hover:border-gray-400 disabled:opacity-50 ${
-                wishlisted ? "text-rose-600" : "text-gray-700"
-              }`}
-            >
-              <Heart
-                size={15}
-                fill={wishlisted ? "currentColor" : "none"}
-              />
-
-              {updatingWishlist
-                ? "Updating..."
-                : wishlisted
-                  ? "Remove from Wishlist"
-                  : "Add to Wishlist"}
-            </button>
 
             {/* Store benefits */}
 
@@ -1088,7 +1020,6 @@ export default function ProductDetailPage() {
         ==================================================== */}
 
         <section className="mt-10 grid gap-8 border-t border-gray-200 py-7 md:grid-cols-2">
-
           {/* Description */}
 
           <div>
@@ -1105,7 +1036,6 @@ export default function ProductDetailPage() {
           {/* Features and care */}
 
           <div className="grid gap-7">
-
             {/* Features */}
 
             {features.length > 0 && (
@@ -1116,8 +1046,7 @@ export default function ProductDetailPage() {
 
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                   {features.map((feature, index) => {
-                    const Icon =
-                      featureIcons[index % featureIcons.length];
+                    const Icon = featureIcons[index % featureIcons.length];
 
                     const label =
                       typeof feature === "string"
