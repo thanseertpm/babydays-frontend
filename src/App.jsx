@@ -1,10 +1,10 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
-import { AuthProvider, useAuth } from "./context/AuthContext";
+import { AuthProvider, useAuth } from "./context/AuthContext.jsx";
 import { CartProvider } from "./context/CartContext.jsx";
-import { WishlistProvider } from "./context/WishlistContext";
+import { WishlistProvider } from "./context/WishlistContext.jsx";
 
-import AdminRoute from "./components/AdminRoute";
+import AdminRoute from "./components/AdminRoute.jsx";
 import Footer from "./components/Footer.jsx";
 import Header from "./components/Header.jsx";
 import AdminPage from "./pages/Admin.jsx";
@@ -15,13 +15,16 @@ import Category from "./pages/Category.jsx";
 import Checkout from "./pages/Checkout.jsx";
 import Collections from "./pages/Collections.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
-import Home from "./pages/Home";
+import Home from "./pages/Home.jsx";
 import ProductDetail from "./pages/ProductDetail.jsx";
 import CategoryProducts from "./pages/CategoryProducts.jsx";
 import Wishlist from "./pages/Wishlist.jsx";
 import OrderDetail from "./pages/OrderDetail.jsx";
 import Contact from "./pages/Contact.jsx";
 import About from "./pages/About.jsx";
+
+
+import BHome from "./components/babydays/pages/Home.jsx";
 
 function AppContent() {
   const { user, loading } = useAuth();
@@ -47,7 +50,7 @@ function AppContent() {
       <Header />
 
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<BHome />} />
         <Route path="/auth" element={<Authentication />} />
         <Route path="/categories" element={<Category />} />
         <Route path="/arrivals" element={<Arrivals />} />

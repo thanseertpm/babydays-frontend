@@ -316,7 +316,7 @@ export default function Header() {
       `}
     >
       {/* Announcement bar */}
-      <div
+      {/* <div
         className="
           flex min-h-[36px] flex-wrap items-center justify-center
           gap-3 bg-[#080808] px-3 py-2
@@ -343,7 +343,7 @@ export default function Header() {
           <CreditCardCheck size={17} strokeWidth={1.8} />
           <span>Secure Payment</span>
         </div>
-      </div>
+      </div> */}
 
       {/* Main header */}
       <div
