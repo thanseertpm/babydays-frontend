@@ -181,13 +181,13 @@ export default function Variants() {
                 />
               </Link>
 
-              <h3 className="
+              {/* <h3 className="
                 mt-2 w-full truncate text-center
                 text-xs font-semibold text-[#292824]
                 sm:text-sm
               ">
                 {variant.value}
-              </h3>
+              </h3> */}
 
               <div className="mt-1 flex items-center justify-center gap-1.5">
                 <span className="text-xs font-bold text-[#292824]">
