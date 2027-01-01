@@ -47,7 +47,7 @@ function AppContent() {
 
   return (
     <>
-      <Header />
+      {/* <Header /> */}
 
       <Routes>
         <Route path="/" element={<BHome />} />
@@ -71,7 +71,7 @@ function AppContent() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
-      <Footer />
+      {/* <Footer /> */}
     </>
   );
 }

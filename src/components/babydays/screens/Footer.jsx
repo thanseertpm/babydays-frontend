@@ -119,14 +119,14 @@ export default function Footer() {
           </Link>
 
           <p className="mt-[13px] text-[12px] font-medium leading-[1.8] text-[#343434]">
-            Premium quality. Timeless style.
+            Gentle care. Happy little moments.
             <br />
-            Fashion made for you.
+            Comfort made for your baby.
           </p>
 
           <p className="mt-3 max-w-[320px] text-[11px] leading-[1.9] text-[#777] lg:max-w-[280px]">
-            Discover thoughtfully curated fashion designed to make every moment
-            special.
+            Discover soft, premium-quality diapers designed to keep your baby
+            comfortable, dry, and happy throughout the day.
           </p>
 
           {/* Social links */}
