@@ -155,39 +155,16 @@ export default function ProductDetailPage() {
 
         setProduct(productData);
 
-        const files = Array.isArray(productData.files)
-          ? productData.files
-          : Array.isArray(productData.images)
-            ? productData.images
-            : [];
-
-        const availableFiles = files
-          .filter((item) => item.is_available !== false)
-          .map(getMediaUrl)
-          .filter(Boolean);
-
         const variants = Array.isArray(productData.variants)
           ? productData.variants
           : [];
 
         const firstAvailable = variants.find(isVariantAvailable);
 
-        // Image fallback priority:
-        // 1. Product gallery image
-        // 2. Product main image
-        // 3. First available variant image
-        // 4. First variant image
-        const firstVariantImage =
-          firstAvailable?.image ||
-          variants.find((variant) => variant.image)?.image ||
-          "";
-
-        const firstImage =
-          availableFiles[0] || firstVariantImage || productData.main_image ;
-
-        setSelectedImage(firstImage);
-
+        // Main image must always come from the selected variant.
         setSelectedVariantId(firstAvailable ? String(firstAvailable.id) : "");
+
+        setSelectedImage(firstAvailable?.image || "");
 
         setQuantity(1);
       } catch (err) {
@@ -297,12 +274,8 @@ export default function ProductDetailPage() {
     if (!isVariantAvailable(variant)) return;
 
     setSelectedVariantId(String(variant.id));
+    setSelectedImage(variant.image || "");
     setQuantity(1);
-
-    // Show the selected variant image when available.
-    if (variant.image) {
-      setSelectedImage(variant.image);
-    }
   };
 
   // ----------------------------------------------------------
@@ -834,10 +807,7 @@ export default function ProductDetailPage() {
                         nextVariant ? String(nextVariant.id) : "",
                       );
 
-                      if (nextVariant?.image) {
-                        setSelectedImage(nextVariant.image);
-                      }
-
+                      setSelectedImage(nextVariant?.image || "");
                       setQuantity(1);
                     }}
                     className="w-full max-w-[220px] rounded-md border border-gray-300 bg-white px-3 py-2 text-xs outline-none focus:border-[#8fa99a]"
