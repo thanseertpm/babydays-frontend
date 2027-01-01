@@ -5,8 +5,8 @@ import { CartProvider } from "./context/CartContext.jsx";
 import { WishlistProvider } from "./context/WishlistContext.jsx";
 
 import AdminRoute from "./components/AdminRoute.jsx";
-import Footer from "./components/Footer.jsx";
-import Header from "./components/Header.jsx";
+import Footer from "./components/babydays/screens/Footer.jsx";
+import Header from "./components/babydays/screens/Header.jsx";
 import AdminPage from "./pages/Admin.jsx";
 import Arrivals from "./pages/Arrivals.jsx";
 import Authentication from "./pages/Authentication.jsx";
@@ -47,7 +47,7 @@ function AppContent() {
 
   return (
     <>
-      {/* <Header /> */}
+      <Header />
 
       <Routes>
         <Route path="/" element={<BHome />} />
@@ -71,7 +71,7 @@ function AppContent() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
-      {/* <Footer /> */}
+      <Footer />
     </>
   );
 }
