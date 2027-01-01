@@ -15,19 +15,19 @@ const Hero = () => {
         <div className="max-w-xl">
 
           <h1 className="text-3xl sm:text-4xl lg:text-5xl 
-            font-extrabold text-gray-900 leading-tight">
+            font-extrabold text-white leading-tight w-[70%]">
             Meet the Future of Diapering!
             <br />
             Comfort. Savings. Sustainability.
           </h1>
 
-          <p className="mt-4 text-sm sm:text-base lg:text-lg 
-            text-gray-800 font-medium">
+          <p className="hidden sm:block mt-4 text-lg 
+            text-white font-medium">
             Premium Adjustable Reusable Diapers for Babies 1-3 Years.
           </p>
 
           {/* Features */}
-          <div className="grid grid-cols-2 gap-x-3 gap-y-3 mt-6 
+          <div className="hidden sm:grid grid-cols-2 gap-x-3 gap-y-3 mt-6 
             text-xs sm:text-sm text-gray-800">
 
             <div className="flex items-center gap-2">
@@ -67,7 +67,7 @@ const Hero = () => {
 
             <a
               href="/shop"
-              className="text-sm font-semibold text-gray-900
+              className="hidden sm:block text-sm font-semibold text-gray-900
               underline underline-offset-4 hover:text-[#dc806e]
               transition-colors"
             >

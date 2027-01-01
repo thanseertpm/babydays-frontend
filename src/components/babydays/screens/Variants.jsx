@@ -195,7 +195,7 @@ export default function Variants() {
                 </span>
 
                 {Number(variant.mrp) > Number(variant.price) && (
-                  <span className="text-[10px] text-gray-400 line-through">
+                  <span className="text-xs text-gray-400 line-through">
                     {formatPrice(variant.mrp)}
                   </span>
                 )}
