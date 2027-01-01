@@ -351,7 +351,7 @@ export default function Header() {
           relative justify-between min-h-[72px]
           flex
           items-center gap-2 bg-white
-          px-3 py-2
+          pr-3 py-2
           sm:min-h-[76px] sm:grid-cols-[36px_1fr_auto]
           sm:gap-3 sm:px-5
           lg:min-h-[84px]
