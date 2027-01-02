@@ -31,7 +31,7 @@ const emptyAddress = {
   address_line2: "",
   landmark: "",
   city: "",
-  state: "",
+  state: "Kerala",
   postal_code: "",
   country: "India",
   address_type: "home",
@@ -826,7 +826,7 @@ export default function CheckoutPage() {
                   }
                 }}
                 disabled={number === 3}
-                className={`flex items-center justify-center gap-2 rounded-xl border p-3 text-sm font-semibold transition ${
+                className={`flex flex-col items-center justify-center gap-1 rounded-xl border p-3 text-sm font-semibold transition ${
                   active
                     ? "border-black bg-black text-white"
                     : completed
@@ -1095,7 +1095,7 @@ export default function CheckoutPage() {
                       </div>
 
                       <div className="sm:col-span-2">
-                        <label className={labelClass}>Address line 1 *</label>
+                        <label className={labelClass}>Address *</label>
                         <input
                           name="address_line1"
                           value={addressForm.address_line1}
@@ -1108,7 +1108,7 @@ export default function CheckoutPage() {
                         />
                       </div>
 
-                      <div className="sm:col-span-2">
+                      {/* <div className="sm:col-span-2">
                         <label className={labelClass}>Address line 2</label>
                         <input
                           name="address_line2"
@@ -1119,7 +1119,7 @@ export default function CheckoutPage() {
                           maxLength={255}
                           autoComplete="address-line2"
                         />
-                      </div>
+                      </div> */}
 
                       <div className="sm:col-span-2">
                         <label className={labelClass}>Landmark</label>
@@ -1469,7 +1469,7 @@ export default function CheckoutPage() {
               <h2 className="text-lg font-bold text-gray-900">Price details</h2>
 
               {/* COUPON */}
-              <div className="mt-5 border-b border-gray-100 pb-5">
+              {/* <div className="mt-5 border-b border-gray-100 pb-5">
                 <h3 className="mb-3 text-sm font-semibold text-gray-800">
                   Apply coupon
                 </h3>
@@ -1543,7 +1543,7 @@ export default function CheckoutPage() {
                     </button>
                   </div>
                 )}
-              </div>
+              </div> */}
 
               <div className="mt-6 space-y-4 text-sm">
                 <div className="flex justify-between gap-3 text-gray-500">

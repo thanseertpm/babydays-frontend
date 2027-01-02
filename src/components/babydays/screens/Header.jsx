@@ -1,13 +1,4 @@
-import {
-  CreditCardCheck,
-  Heart,
-  Menu,
-  RefreshCw,
-  Search,
-  ShoppingCart,
-  Truck,
-  X,
-} from "lucide-react";
+import { Search, ShoppingCart, X,CircleUserRound } from "lucide-react";
 
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -536,23 +527,24 @@ export default function Header() {
           </Link> */}
 
           {/* Cart with count badge */}
-          <Link
-            to="/cart"
-            onClick={closeMenu}
-            aria-label={`Shopping cart, ${cartCount} items`}
-            className="
+          {user && (
+            <Link
+              to="/cart"
+              onClick={closeMenu}
+              aria-label={`Shopping cart, ${cartCount} items`}
+              className="
               relative flex h-8 w-6 shrink-0
               items-center justify-center
               text-gray-900 transition-colors
               hover:text-[#a77947]
               sm:h-9 sm:w-7 lg:w-[29px]
             "
-          >
-            <ShoppingCart size={20} strokeWidth={1.8} />
+            >
+              <ShoppingCart size={20} strokeWidth={1.8} />
 
-            {user && cartCount > 0 && (
-              <span
-                className="
+              {cartCount > 0 && (
+                <span
+                  className="
                   absolute -right-1.5 -top-1
                   flex h-[18px] min-w-[18px]
                   items-center justify-center
@@ -561,11 +553,12 @@ export default function Header() {
                   text-[10px] font-semibold leading-none text-white
                   sm:-right-1.5
                 "
-              >
-                {cartCount > 99 ? "99+" : cartCount}
-              </span>
-            )}
-          </Link>
+                >
+                  {cartCount > 99 ? "99+" : cartCount}
+                </span>
+              )}
+            </Link>
+          )}
 
           {/* Notifications */}
           {/* <Link
@@ -595,7 +588,7 @@ export default function Header() {
           {!loading &&
             (user ? (
               <div className="flex shrink-0 items-center">
-                <Link
+                {/* <Link
                   to="/dashboard"
                   onClick={closeMenu}
                   className="
@@ -610,7 +603,16 @@ export default function Header() {
                   title={user.username || "My account"}
                 >
                   {user.username?.match(/\p{L}/u)?.[0]?.toUpperCase() || "A"}
-                </Link>
+                </Link> */}
+                <Link
+                  to="/dashboard"
+                  onClick={closeMenu}
+                  className="
+                    flex h-8 w-6 shrink-0 items-center justify-center
+                  "
+                  aria-label="Open your dashboard"
+                  title={user.username || "My account"}
+                ><CircleUserRound size={20} strokeWidth={1.8}/> </Link>
               </div>
             ) : (
               <Link
@@ -620,7 +622,7 @@ export default function Header() {
                   flex min-h-[32px] shrink-0 items-center
                   justify-center border border-[#171717]
                   bg-[#171717] px-2 text-[10px] font-semibold
-                  text-white transition-colors
+                  text-white transition-colors 
                   hover:bg-white hover:text-[#171717]
                   sm:min-h-[34px] sm:min-w-[65px]
                   sm:px-3 sm:text-xs

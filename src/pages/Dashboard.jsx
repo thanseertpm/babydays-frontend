@@ -32,7 +32,7 @@ import Toast from "../components/Toast";
 
 const MENU_ITEMS = [
   { id: "orders", label: "My Orders", icon: Package },
-  { id: "reviews", label: "My Reviews", icon: Star },
+  // { id: "reviews", label: "My Reviews", icon: Star },
   { id: "addresses", label: "Addresses", icon: MapPin },
   { id: "account", label: "Account", icon: ShieldCheck },
 ];
@@ -271,14 +271,14 @@ function Dashboard() {
     previous: null,
   });
 
-const showToast = useCallback((message, type = "success") => {
-  setToast({
-    id: Date.now(),
-    message,
-    type,
-    duration: 3000,
-  });
-}, []);
+  const showToast = useCallback((message, type = "success") => {
+    setToast({
+      id: Date.now(),
+      message,
+      type,
+      duration: 3000,
+    });
+  }, []);
 
   const hideToast = useCallback(() => {
     setToast(null);
@@ -691,49 +691,60 @@ const showToast = useCallback((message, type = "success") => {
             </div>
 
             <nav
-              className="grid grid-cols-2 gap-1.5 px-2 pb-3 min-[761px]:flex min-[761px]:flex-col min-[761px]:gap-1 min-[761px]:px-[10px] min-[761px]:pb-[18px]"
-              aria-label="Account navigation"
-            >
-              {MENU_ITEMS.map(({ id, label, icon: Icon }) => (
-                <button
-                  type="button"
-                  key={id}
-                  className={`flex min-h-[43px] min-w-0 items-center gap-2 rounded-lg border px-2 py-2.5 text-left transition-colors duration-200 min-[481px]:gap-2.5 min-[481px]:px-3 min-[761px]:min-h-[46px] min-[761px]:gap-3 min-[761px]:px-[13px] ${
-                    activeTab === id
-                      ? "border-[#eaeaea] bg-[#f4f4f4] text-[#111]"
-                      : "border-transparent bg-transparent text-[#555] hover:bg-[#f6f6f6] hover:text-[#111]"
-                  } ${focusStyles}`}
-                  onClick={() => {
-                    setPageError("");
-                    setActiveTab(id);
-                  }}
-                  aria-current={activeTab === id ? "page" : undefined}
-                >
-                  <Icon
-                    size={18}
-                    strokeWidth={1.8}
-                    className="h-4 w-4 shrink-0 min-[481px]:h-[18px] min-[481px]:w-[18px]"
-                  />
+  className="grid grid-cols-2 gap-1.5 px-2 pb-3 min-[761px]:flex min-[761px]:flex-col min-[761px]:gap-1 min-[761px]:px-[10px] min-[761px]:pb-[18px]"
+  aria-label="Account navigation"
+>
+  {MENU_ITEMS.map(({ id, label, icon: Icon }) => (
+    <button
+      type="button"
+      key={id}
+      className={`flex min-h-[43px] min-w-0 items-center gap-2 rounded-lg border px-2 py-2.5 text-left transition-colors duration-200 min-[481px]:gap-2.5 min-[481px]:px-3 min-[761px]:min-h-[46px] min-[761px]:gap-3 min-[761px]:px-[13px] ${
+        activeTab === id
+          ? "border-[#eaeaea] bg-[#f4f4f4] text-[#111]"
+          : "border-transparent bg-transparent text-[#555] hover:bg-[#f6f6f6] hover:text-[#111]"
+      } ${focusStyles}`}
+      onClick={() => {
+        setPageError("");
+        setActiveTab(id);
+      }}
+      aria-current={activeTab === id ? "page" : undefined}
+    >
+      <Icon
+        size={18}
+        strokeWidth={1.8}
+        className="h-4 w-4 shrink-0 min-[481px]:h-[18px] min-[481px]:w-[18px]"
+      />
 
-                  <span
-                    className={`min-w-0 flex-1 truncate text-[11px] min-[481px]:text-xs min-[761px]:text-[13px] ${
-                      activeTab === id ? "font-bold" : "font-medium"
-                    }`}
-                  >
-                    {label}
-                  </span>
+      <span
+        className={`min-w-0 flex-1 truncate text-[11px] min-[481px]:text-xs min-[761px]:text-[13px] ${
+          activeTab === id ? "font-bold" : "font-medium"
+        }`}
+      >
+        {label}
+      </span>
 
-                  <ChevronRight
-                    className={`hidden shrink-0 text-[#999] min-[761px]:block ${
-                      activeTab === id ? "opacity-100" : "opacity-0"
-                    }`}
-                    size={16}
-                  />
-                </button>
-              ))}
-            </nav>
+      <ChevronRight
+        className={`hidden shrink-0 text-[#999] min-[761px]:block ${
+          activeTab === id ? "opacity-100" : "opacity-0"
+        }`}
+        size={16}
+      />
+    </button>
+  ))}
 
-            <div className="grid grid-cols-2 gap-2 border-t border-[#e8e8e8] p-2.5 min-[761px]:flex min-[761px]:flex-col min-[761px]:gap-[5px] min-[761px]:px-[10px] min-[761px]:py-3">
+  {/* Logout - 4th item */}
+  <button
+    type="button"
+    className={`flex min-h-11 items-center gap-2 rounded-lg px-2 py-2.5 text-[10px] font-semibold text-[#b42318] transition-colors hover:bg-[#fff1f0] disabled:cursor-not-allowed disabled:opacity-60 min-[481px]:text-[11px] min-[761px]:justify-start min-[761px]:px-[13px] min-[761px]:text-xs ${focusStyles}`}
+    onClick={handleLogout}
+    disabled={loggingOut}
+  >
+    <LogOut size={18} className="shrink-0" />
+    {loggingOut ? "Logging out..." : "Logout"}
+  </button>
+</nav>
+
+            {/* <div className="grid grid-cols-2 gap-2 border-t border-[#e8e8e8] p-2.5 min-[761px]:flex min-[761px]:flex-col min-[761px]:gap-[5px] min-[761px]:px-[10px] min-[761px]:py-3">
               <Link
                 to="/collections"
                 className={`flex min-h-11 items-center justify-center gap-2 rounded-lg px-2 py-2.5 text-[10px] font-semibold text-[#555] no-underline transition-colors hover:bg-[#f5f5f5] hover:text-[#111] min-[481px]:text-[11px] min-[761px]:justify-start min-[761px]:gap-[11px] min-[761px]:px-[13px] min-[761px]:text-xs ${focusStyles}`}
@@ -754,7 +765,7 @@ const showToast = useCallback((message, type = "success") => {
                 <LogOut size={18} className="shrink-0" />
                 {loggingOut ? "Logging out..." : "Logout"}
               </button>
-            </div>
+            </div> */}
           </aside>
 
           {/* Main content */}
@@ -876,14 +887,14 @@ const showToast = useCallback((message, type = "success") => {
         </div>
       </div>
       {toast && (
-  <Toast
-    key={toast.id}
-    message={toast.message}
-    type={toast.type}
-    duration={toast.duration}
-    onClose={hideToast}
-  />
-)}
+        <Toast
+          key={toast.id}
+          message={toast.message}
+          type={toast.type}
+          duration={toast.duration}
+          onClose={hideToast}
+        />
+      )}
       <Confirm
         open={Boolean(selectedReview)}
         title="Delete Review"
@@ -1470,9 +1481,7 @@ function ProfilePanel({ user }) {
         </div>
         <div className="min-w-0">
           <h3 className="text-[17px] font-bold">{username}</h3>
-          <p className="mt-1.5 text-xs text-[#737373]">
-            Your Babydays profile
-          </p>
+          <p className="mt-1.5 text-xs text-[#737373]">Your Babydays profile</p>
         </div>
       </div>
 
@@ -1953,10 +1962,10 @@ function AccountPanel({ user, showToast, refreshUser }) {
     }
 
     if (newPassword.length < 8) {
-     showToast(
-      "Your new password must contain at least 8 characters.",
-      "error",
-    );
+      showToast(
+        "Your new password must contain at least 8 characters.",
+        "error",
+      );
       return false;
     }
 
