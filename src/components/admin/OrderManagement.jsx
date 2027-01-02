@@ -602,6 +602,7 @@ export default function OrderManagement() {
             <thead>
               <tr>
                 {[
+                  "Action",
                   "Order",
                   "Customer",
                   "Items",
@@ -609,7 +610,6 @@ export default function OrderManagement() {
                   "Payment",
                   "Status",
                   "Order Date",
-                  "Action",
                 ].map((heading) => (
                   <th key={heading} className={tableHeadClass}>
                     {heading}
@@ -635,6 +635,16 @@ export default function OrderManagement() {
               ) : orders.length ? (
                 orders.map((order) => (
                   <tr key={order.id} className="transition hover:bg-[#faf9f6]">
+                    <td className={tableCellClass}>
+                      <button
+                        type="button"
+                        onClick={() => openOrderManage(order)}
+                        className="inline-flex items-center gap-2 rounded-lg border border-[#e5dfd3] bg-white px-3.5 py-2 text-xs font-bold text-[#8c704d] transition hover:border-[#8c704d] hover:bg-[#f8f5ef]"
+                      >
+                        <Eye size={14} />
+                        Manage
+                      </button>
+                    </td>
                     <td className={tableCellClass}>
                       <strong className="block text-[#28271f]">
                         {order.order_number}
@@ -698,17 +708,6 @@ export default function OrderManagement() {
 
                     <td className={tableCellClass}>
                       {formatDate(order.created_at)}
-                    </td>
-
-                    <td className={tableCellClass}>
-                      <button
-                        type="button"
-                        onClick={() => openOrderManage(order)}
-                        className="inline-flex items-center gap-2 rounded-lg border border-[#e5dfd3] bg-white px-3.5 py-2 text-xs font-bold text-[#8c704d] transition hover:border-[#8c704d] hover:bg-[#f8f5ef]"
-                      >
-                        <Eye size={14} />
-                        Manage
-                      </button>
                     </td>
                   </tr>
                 ))
