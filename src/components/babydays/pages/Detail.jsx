@@ -529,16 +529,91 @@ export default function ProductDetailPage() {
   // Loading and error states
   // ----------------------------------------------------------
 
-  if (loading) {
-    return (
-      <main className="flex min-h-[60vh] items-center justify-center bg-white">
-        <div className="text-center">
-          <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-2 border-gray-200 border-t-[#91a99a]" />
-          <p className="text-sm text-gray-500">Loading product...</p>
+  
+if (loading) {
+  return (
+    <main className="min-h-screen bg-white px-4 py-5 text-[#292929] sm:px-6 lg:px-10">
+      <div className="mx-auto max-w-[1450px]">
+        {/* Breadcrumb skeleton */}
+        <div className="mb-5 flex items-center gap-2">
+          <div className="h-3 w-10 animate-pulse rounded bg-gray-200" />
+          <div className="h-3 w-3 animate-pulse rounded bg-gray-200" />
+          <div className="h-3 w-32 animate-pulse rounded bg-gray-200" />
         </div>
-      </main>
-    );
-  }
+
+        <section className="grid items-start gap-7 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10">
+
+          {/* Product image skeleton */}
+          <div className="relative aspect-[5/5] min-h-[320px] animate-pulse overflow-hidden rounded-md bg-gray-100 sm:min-h-[450px] lg:min-h-[540px]">
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent animate-[shimmer_1.5s_infinite]" />
+          </div>
+
+          {/* Product information skeleton */}
+          <div className="space-y-5">
+
+            {/* Category */}
+            <div className="h-3 w-24 animate-pulse rounded bg-gray-200" />
+
+            {/* Title */}
+            <div className="space-y-2">
+              <div className="h-6 w-3/4 animate-pulse rounded bg-gray-200" />
+              <div className="h-6 w-1/2 animate-pulse rounded bg-gray-200" />
+            </div>
+
+            {/* Rating */}
+            <div className="h-4 w-32 animate-pulse rounded bg-gray-200" />
+
+            {/* Price */}
+            <div className="h-8 w-36 animate-pulse rounded bg-gray-200" />
+
+            {/* Description */}
+            <div className="space-y-2">
+              <div className="h-3 w-full animate-pulse rounded bg-gray-200" />
+              <div className="h-3 w-5/6 animate-pulse rounded bg-gray-200" />
+              <div className="h-3 w-2/3 animate-pulse rounded bg-gray-200" />
+            </div>
+
+            <div className="h-px bg-gray-200" />
+
+            {/* Variant heading */}
+            <div className="h-4 w-28 animate-pulse rounded bg-gray-200" />
+
+            {/* Variant images */}
+            <div className="flex gap-2">
+              {[1, 2, 3, 4].map((item) => (
+                <div
+                  key={item}
+                  className="h-[55px] w-[55px] animate-pulse rounded-md bg-gray-200 sm:h-[62px] sm:w-[62px]"
+                />
+              ))}
+            </div>
+
+            {/* Stock */}
+            <div className="h-3 w-28 animate-pulse rounded bg-gray-200" />
+
+            {/* Purchase controls */}
+            <div className="grid grid-cols-[105px_minmax(0,1fr)] gap-2 sm:grid-cols-3">
+              <div className="h-11 animate-pulse rounded bg-gray-200" />
+              <div className="h-11 animate-pulse rounded bg-gray-200" />
+              <div className="col-span-2 h-11 animate-pulse rounded bg-gray-200 sm:col-span-1" />
+            </div>
+
+            {/* Benefits */}
+            <div className="grid grid-cols-3 gap-3 border-t border-gray-200 pt-5">
+              {[1, 2, 3].map((item) => (
+                <div
+                  key={item}
+                  className="h-12 animate-pulse rounded bg-gray-100"
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  );
+}
+
 
   if (error || !product) {
     return (

@@ -62,7 +62,7 @@ const Hero = () => {
               font-semibold text-sm px-7 py-3 rounded-full
               transition-all duration-300 hover:scale-105"
             >
-              SHOP NOW AT ₹899/-
+              SHOP NOW
             </a>
 
             <a
